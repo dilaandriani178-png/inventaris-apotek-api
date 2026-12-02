@@ -29,3 +29,14 @@ class Obat:
         return {"id": self.id, "nama": self.nama, "harga": self.harga,
                 "stok": self.__stok, "kedaluwarsa": self.kedaluwarsa,
                 "jenis": "Obat Bebas"}
+
+class ObatResep(Obat):                # Inheritance
+    def __init__(self, id, nama, harga, stok, kedaluwarsa, dosis):
+        super().__init__(id, nama, harga, stok, kedaluwarsa)
+        self.dosis = dosis
+
+    def info(self):                   # Polymorphism: override method
+        data = super().info()
+        data["jenis"] = "Obat Resep"
+        data["dosis"] = self.dosis
+        return data
